@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relapse Log | Bullstreet Academy</title>
+  <link rel="icon" type="image/jpeg" href="../logo.jpeg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../logo.jpeg" alt="Bullstreet Academy logo" class="brand-logo">
+        <span class="brand-text">BULLSTREET<span class="brand-accent">ACADEMY</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="relapse.html" class="active">Relapse Log</a>
+        <a href="grading.html" id="tutor-nav" style="display:none">Grading</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="max-width: 760px">
+      <h1 class="section-title">The Relapse Log</h1>
+      <p style="color:#94a3b8;line-height:1.7;margin-bottom:20px">Honesty is the treatment. When you break one of your own trading rules, log it here. The group upvotes the most honest reports &mdash; failure worn as a badge, not hidden as a secret.</p>
+
+      <form id="relapse-form" style="padding:20px;background:#0f1720;border:1px solid rgba(255,255,255,.08);border-radius:12px;display:flex;flex-direction:column;gap:12px">
+        <div>
+          <label style="color:#cbd5e1;font-size:14px" for="rule-select">Which rule did you break?</label>
+          <select id="rule-select" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#0b131a;color:#e2e8f0;margin-top:6px"></select>
+        </div>
+        <div>
+          <label style="color:#cbd5e1;font-size:14px" for="relapse-note">What happened? (Be specific &mdash; the more honest, the more respect.)</label>
+          <textarea id="relapse-note" rows="4" required maxlength="1000" placeholder="e.g. I was down 1% and moved my stop twice instead of taking the loss. Then I doubled size to get it back." style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#0b131a;color:#e2e8f0;margin-top:6px"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Log Relapse</button>
+        <div id="relapse-msg" style="color:#94a3b8;font-size:14px"></div>
+      </form>
+
+      <div style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h2 style="font-family:'Sora',sans-serif;font-size:1.15rem;color:#e2e8f0">Recent Reports</h2>
+      </div>
+      <div id="feed-empty" style="color:#94a3b8;padding:20px;background:#0f1720;border:1px solid rgba(255,255,255,.08);border-radius:12px;margin-top:12px;display:none"></div>
+      <div id="feed" style="display:flex;flex-direction:column;gap:12px;margin-top:12px"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">BULLSTREET<span class="brand-accent">ACADEMY</span></span>
+        <p class="small">Professional trading education. Built for transformation.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://t.me/+bqYoAejxzANmOGY8" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://www.youtube.com/@Bullstreetacademy" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/__kenny_black?igsh=MWRkeHl5Z3ltYXdtNQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+          <a href="mailto:academybullstreet@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/auth.js"></script>
+  <script type="module" src="../js/relapse.js"></script>
+</body>
+</html>
