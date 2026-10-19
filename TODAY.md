@@ -708,3 +708,54 @@ Full audit of every tracked file at the owner's request ("many things seem broke
 ### 16.4 Not attempted (unchanged known gaps, §9)
 
 Payments, video hosting, tutor task-authoring UI, email verification/password reset.
+
+## 17. Session — Sunday, 19 October 2026 (Relapse Log shipped)
+
+Client forwarded a creative-direction brief (5 gamified site concepts). Recommendation was to
+deepen concept #1 "Trading Rehab", which the platform already implements ~70% of (impulse
+test, diagnosis, prescription). The one missing pillar was the **Relapse Log** — a public
+check-in feed where students admit breaking their own rules and the community upvotes the
+most honest reports. Built and wired in this session.
+
+### 17.1 New files
+
+| File | Purpose |
+| --- | --- |
+| `supabase/migrations/0004_relapse_log.sql` | `relapse_logs` + `relapse_votes`, indexes, 2 triggers, RLS (idempotent, pure ASCII) |
+| `app/relapse.html` | Feed page: compose form (rule preset + note) + community feed with Honest (upvote) buttons |
+| `js/relapse.js` | Feed load/vote-toggle/delete logic, `requireAuth` gated |
+
+### 17.2 Design decisions
+
+- **Author names are stamped by a `BEFORE INSERT` trigger** (`stamp_relapse_author`, security
+  definer reads `profiles`) — students cannot post under someone else's name, and the feed
+  cannot join `profiles` for other users because of RLS.
+- **Self-upvotes are blocked by trigger** (`guard_relapse_self_vote`) — honesty cannot be farmed.
+- **Votes toggle**: click again withdraws the vote (insert with `ignoreDuplicates` pattern is
+  avoided entirely; client tracks its own vote state and deletes).
+- **Feed is authenticated-only** (`auth.role() = 'authenticated'`), newest 100, own posts
+  deletable.
+
+### 17.3 Wiring
+
+- Nav link "Relapse Log" on `dashboard.html`, `assessment.html`, `task.html`, `relapse.html`.
+- New "Accountability" card on the dashboard linking to the feed.
+- `live_bootstrap.sql` re-synced (now 0001+0002+0003+0004, still 0 non-ASCII bytes).
+
+### 17.4 Deployment gate (IMPORTANT)
+
+The page is inert until the migration is applied to the live project. Apply by pasting
+`supabase/migrations/0004_relapse_log.sql` (118 lines — small enough to paste safely) into
+the Supabase dashboard SQL Editor on the Bullstreet project, or `supabase db push` if the CLI
+is ever linked. Until then `app/relapse.html` shows "Could not load the Relapse Log:
+relation relapse_logs does not exist".
+
+### 17.5 Tests run
+
+- `node --check js/relapse.js` — pass.
+- Local HTTP smoke: `app/relapse.html`, `js/relapse.js`, and the three edited app pages all
+  return 200.
+- `live_bootstrap.sql`: 0 non-ASCII bytes after the 0004 append.
+- Not live-tested against the real database from this machine — `supabase.co` still does not
+  resolve on this network (§16.1). The migration reuses the exact trigger/RLS patterns proven
+  in `0001`.
