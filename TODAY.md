@@ -671,3 +671,40 @@ Fixes shipped:
 
 The client should **hard-refresh (Ctrl+F5)** the live site — the old browser half-session will be
 cleared automatically by the new code.
+
+## 16. Session — Sunday, 19 October 2026 (full-project audit)
+
+Full audit of every tracked file at the owner's request ("many things seem broken").
+
+### 16.1 What was verified healthy
+
+- All 10 JS files pass `node --check`.
+- Live site: all 21 pages/assets return HTTP 200 on GitHub Pages, including
+  `js/vendor/supabase.esm.js` (227 KB — the vendored SDK is deployed).
+- No mojibake in any tracked text file; `live_bootstrap.sql` is 0 non-ASCII bytes.
+- `.gitignore` covers `supabase/.temp/`; vendor bundle and all migrations are tracked.
+- Migrations `0001`/`0002`/`0003` are internally consistent with the app's table/column usage
+  (`day_label` + `sort_order` ordering, `onConflict` targets backed by unique indexes).
+- Could not probe the live Supabase API from this machine — `bjariigetjvymnvkkesh.supabase.co`
+  does not resolve on this network (same DNS class of problem as §15). Not a site defect.
+
+### 16.2 Bugs found and fixed
+
+| # | Bug | Fix |
+| --- | --- | --- |
+| 1 | Footer "Student Login" on `index.html` opened a dead legacy modal (which itself only forwarded to the real login page) instead of navigating; `script.js` also carried handlers for `#nav-login-btn`/`#mobile-login-btn`, which no longer exist | Removed the modal from `index.html` and the dead handlers + login-form forwarder from `script.js`. Footer login now navigates straight to `app/login.html` like every other login link. Join/enroll modal untouched. |
+| 2 | `task.js` never showed the "Redo Task (Alternate Format)" button — the alternate-variant retry feature was unreachable (button permanently `display:none`) | On a failed attempt with retries remaining, the redo button now appears; clicking it swaps the variant, re-enables inputs and restores the submit button. |
+| 3 | A passed task still showed an active submit button — a student could resubmit and auto-grading could overwrite `passed` with `failed` | Passed / submitted / retry-exhausted states now hide submit, disable the inputs, and hide redo. |
+| 4 | `live_bootstrap.sql` section-separator comments were glued to the next section's header line (lost newlines from an earlier edit; comment-only, SQL was never affected) | Separators restored to their own lines; file re-verified pure ASCII and still matches migrations. |
+| 5 | `requireTutor()` trusted a stale session without `getUser()` revalidation (`requireAuth` had this since §15, tutor gate did not) | `requireTutor` now validates through `supabase.auth.getUser()` and purges invalid sessions before checking role. |
+
+### 16.3 Tests run
+
+- `node --check` on all 10 JS files: pass.
+- Local HTTP smoke test: 8 HTML pages + `styles.css` + `script.js` + 7 JS modules + vendor
+  bundle + `logo.jpeg` — all 200.
+- `live_bootstrap.sql`: 0 non-ASCII bytes after edit.
+
+### 16.4 Not attempted (unchanged known gaps, §9)
+
+Payments, video hosting, tutor task-authoring UI, email verification/password reset.

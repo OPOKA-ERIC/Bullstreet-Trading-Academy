@@ -555,7 +555,8 @@ select t.id, 1, 'Day 1 - Pre-Trade Routine (Format B)',
 from public.tasks t
 where t.title = 'Day 1 - Pre-Trade Routine'
   and not exists (select 1 from public.task_variants where task_id = t.id and variant_number = 1);
--- >>>>>>>>>>>>>>>>>>>>>>>> 0001_init.sql <<<<<<<<<<<<<<<<<<<<<<<<-- Bullstreet Academy - 0002: break the RLS recursion on `profiles`
+-- >>>>>>>>>>>>>>>>>>>>>>>> 0001_init.sql <<<<<<<<<<<<<<<<<<<<<<<<
+-- Bullstreet Academy - 0002: break the RLS recursion on `profiles`
 --
 -- WHY: public.current_role() did `select role from profiles ...`, while the
 -- profiles policy itself called public.current_role(). Postgres rejects that as
@@ -780,7 +781,8 @@ select * from (values
    'manual','text', 'Discipline', 'Day 4 - Your Path', 120, 3)
 ) as v(title, summary, instructions, type, input_type, diagnosis_code, day_label, sort_order, max_attempts)
 where not exists (select 1 from public.tasks limit 1);
--- >>>>>>>>>>>>>>>>>>>>>> 0002_role_rls_fix.sql <<<<<<<<<<<<<<<<<<<-- ============================================================================
+-- >>>>>>>>>>>>>>>>>>>>>> 0002_role_rls_fix.sql <<<<<<<<<<<<<<<<<<<
+-- ============================================================================
 -- Bullstreet Academy - 0003: test account housekeeping
 -- Confirms bullstreets@gmail.com and promotes it to tutor in BOTH user_roles
 -- and profiles. Runs as the postgres role via `supabase db push`, so auth.uid()

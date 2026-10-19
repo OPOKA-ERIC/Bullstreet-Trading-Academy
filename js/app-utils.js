@@ -21,6 +21,12 @@ export async function requireTutor(redirectTo = 'dashboard.html') {
     window.location.href = 'login.html'
     return null
   }
+  const { data: { user }, error } = await supabase.auth.getUser()
+  if (error || !user) {
+    await supabase.auth.signOut()
+    window.location.href = 'login.html'
+    return null
+  }
   const { data: profile } = await supabase
     .from('profiles')
     .select('role')

@@ -177,6 +177,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     show(redoBtn, false)
     if (textarea) textarea.disabled = true
     if (fileInput) fileInput.disabled = true
+  } else if (last?.status === 'failed' && canRetry) {
+    if (msg) msg.textContent = 'Your last attempt did not pass. Use the alternate format below and try again.'
+    show(submitBtn, false)
+    show(redoBtn)
   } else if (last?.status === 'failed' && !canRetry) {
     if (msg) msg.textContent = 'No attempts remaining. Your tutor will review this and unlock the next step.'
     show(submitBtn, false)
@@ -186,8 +190,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   } else if (last?.status === 'submitted') {
     if (msg) msg.textContent = 'Your submission is awaiting tutor review.'
     show(submitBtn, false)
+    show(redoBtn, false)
   } else if (last?.status === 'passed') {
     if (msg) msg.textContent = 'You have passed this task. Review it any time.'
+    show(submitBtn, false)
+    show(redoBtn, false)
+    if (textarea) textarea.disabled = true
+    if (fileInput) fileInput.disabled = true
   }
 
   redoBtn?.addEventListener('click', () => {
@@ -198,6 +207,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       || null
     applyVariant(next)
     show(redoBtn, false)
+    show(submitBtn)
+    if (textarea) { textarea.disabled = false }
+    if (fileInput) { fileInput.disabled = false }
     if (msg) msg.textContent = next ? 'Alternate format loaded for your retry.' : 'No alternate format exists for this task.'
     if (textarea) textarea.value = ''
   })

@@ -10,17 +10,12 @@
   }
 
   /* ============ MODALS ============ */
-  const loginModal = document.getElementById('login-modal');
   const joinModal = document.getElementById('join-modal');
 
   function openModal(el) { if (el) el.classList.add('open'); }
   function closeModal(el) { if (el) el.classList.remove('open'); }
 
   document.addEventListener('click', function (e) {
-    if (e.target.closest('#nav-login-btn') || e.target.closest('#mobile-login-btn') || e.target.closest('.footer-login')) {
-      e.preventDefault();
-      openModal(loginModal);
-    }
     if (e.target.closest('[data-close]')) {
       closeModal(document.getElementById(e.target.closest('[data-close]').dataset.close));
     }
@@ -96,15 +91,6 @@
       });
     }, { threshold: 0.5 });
     counters.forEach(c => observer.observe(c));
-  }
-
-  /* ============ LOGIN FORM (legacy modal -> real Supabase auth) ============ */
-  const loginForm = document.getElementById('login-form');
-  if (loginForm) {
-    loginForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      window.location.href = 'app/login.html';
-    });
   }
 
   /* ============ JOIN FORM ============ */
