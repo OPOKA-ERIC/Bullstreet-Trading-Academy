@@ -1,4 +1,7 @@
 import { supabase } from './supabase-client.js'
+import { formatDate } from './date-utils.js'
+
+export { formatDate }
 
 export async function requireAuth(redirectTo = 'login.html') {
   const { data: { session } } = await supabase.auth.getSession()
@@ -48,9 +51,4 @@ export async function getCurrentProfile() {
     .eq('id', session.user.id)
     .single()
   return profile
-}
-
-export function formatDate(d) {
-  if (!d) return ''
-  return new Date(d).toLocaleString()
 }
