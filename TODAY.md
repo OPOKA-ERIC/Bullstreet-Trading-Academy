@@ -759,3 +759,87 @@ relation relapse_logs does not exist".
 - Not live-tested against the real database from this machine — `supabase.co` still does not
   resolve on this network (§16.1). The migration reuses the exact trigger/RLS patterns proven
   in `0001`.
+
+## 18. Session — Tuesday, 29 December 2026 (Live Chart Challenge prospect funnel)
+
+### 18.1 What was built
+
+A public, no-login prospect funnel at `/prospect.html` modeled on the 9GMT chart-challenge
+mechanics (mechanics only — all copy is original Bullstreet copy), plus a tutor leads inbox:
+
+- `prospect.html`, `js/prospect.js`, scoped `.p-*` styles appended to `styles.css`.
+  Hook ("Do you trade from your own analysis?") -> 4 XAU/USD M15 charts (Q1 trend: Uptrend /
+  Downtrend / No trend, then Q2 move: Buy / Sell / Wait with a fixed 150-pip stop, then live
+  candle replay with entry/stop lines and live P&L pill, then feedback with 3 clue pins and a
+  curriculum reference) -> score ring out of 8 (1 pt trend + 1 pt move per chart) -> stakes
+  ($150 lost per stop at 0.10 lots) -> 3 qualifier questions (experience, readiness, contact
+  preference + best time) -> contact form (name, email, country + WhatsApp phone) -> confirmation
+  with WhatsApp and Enroll (`index.html#pricing`) buttons.
+- Chart engine: `js/chart-math.js` (pure seeded OHLC/EMA50/stop simulation, zero DOM),
+  `js/chart-canvas.js` (pure Canvas 2D `ChartPlayer`, no external chart library or CDN),
+  `js/prospect-scenarios.js` (8 templates x 6 seed variants = 48 deterministic rounds, half
+  mirrored; `pickRoundIds` picks 4 fresh unseen IDs with 1-2 "wait" traps and never all-up or
+  all-down trend labels).
+- Config: `js/prospect-config.js` (`TEAM_WHATSAPP` defaults to `''` -> `https://wa.me/?text=...`
+  fallback; set to digits-only international number -> `https://wa.me/<digits>?text=...`;
+  `normalizePhone`, `buildDirectWhatsAppUrl` targeting the lead's digits).
+- Database: `supabase/migrations/0005_prospect_leads.sql`, appended to
+  `supabase/live_bootstrap.sql` (still 0 non-ASCII bytes). Guest `anon` has INSERT only
+  (`status = 'new'` enforced by RLS, no SELECT); tutors/admins (`current_role() in ('tutor','admin')`)
+  have SELECT + UPDATE (status workflow only, no DELETE policy). `status` omitted on insert and
+  client `.insert(payload)` is deliberately NOT chained with `.select()` (would trip SELECT RLS).
+  Lead payload columns match the table exactly.
+- Tutor leads inbox: `app/leads.html` + `js/leads.js` (gated by `requireTutor()`, search, status
+  filter, status dropdown -> `update({status})`, expandable per-chart answers, WhatsApp click-to-chat
+  to each lead's phone with pre-filled score greeting, email link). Linked in `app/grading.html`
+  nav and `app/dashboard.html` tutor nav/card (`js/dashboard.js`).
+- Homepage public CTAs (`index.html` nav + hero) now point to `prospect.html`. The paid-student
+  Impulse Test (`app/assessment.html`, `js/assessment.js`, dashboard links) is untouched.
+
+### 18.2 Important behaviors & edge cases
+
+- Lazy-loads `js/supabase-client.js` only when a lead is actually submitted — visitors browsing
+  the charts never hit the Supabase SDK.
+- `sessionStorage` stores non-PII quiz state only (never name/email/phone) and is cleared on
+  `done` so reloading after submission does not bounce back into the contact form. Reloading
+  mid-quiz resumes the exact chart/stage (an in-flight replay resumes from Q2 so it replays
+  cleanly). `localStorage` remembers up to 36 seen round IDs so retakes show fresh charts.
+- Lead form anti-spam: honeypot field (bots get a fake confirmation and zero DB inserts) and a
+  1.6s minimum fill-time check. All dynamic strings rendered via `textContent` (XSS-safe).
+- Honest fallback: if Supabase is unreachable or `0005` has not been applied yet, the confirmation
+  screen shows a warning (not a fake "saved" message), a Retry button, and a prominent WhatsApp
+  button pre-filled with the prospect's name, score, stops hit, qualifier answers and all 4
+  chart calls so the lead is never lost.
+
+### 18.3 Deployment gates (client action needed)
+
+1. Paste `supabase/migrations/0005_prospect_leads.sql` into Supabase SQL Editor on the live
+   Bullstreet project (or re-run `supabase/live_bootstrap.sql`). Until then inserts gracefully
+   fall back to WhatsApp and the tutor inbox shows a banner pointing to this file.
+2. Set `TEAM_WHATSAPP` in `js/prospect-config.js` to the academy's WhatsApp number (digits only,
+   e.g. `'2567XXXXXXXX'`). Left blank it uses WhatsApp's share/choose-contact URL.
+
+### 18.4 Tests run
+
+- ESM `node --check` on all new/edited JS files — pass.
+- Node scenario audit across all 48 variants (OHLC validity, trend vs EMA50, swing polyline
+  monotonicity, clues/levels at or before decision bar, best move profitable & never stopped on
+  directional setups, wrong directional moves stopped, all `wait` setups stop both buy and sell,
+  clean feedback strings, 3,000 random `pickRoundIds` runs) — 0 failures.
+- Headless Node DOM + Canvas + Supabase REST E2E harness (263 assertions, all passing): config &
+  phone normalization, full 4-chart run with mixed right/wrong calls, exact score/ring/stakes math,
+  live P&L final pill for wait and trade outcomes, non-finite canvas coordinate checks across all
+  48 variants, session restore mid-round via simulated reload, score-screen round, qualifier back
+  navigation, field validation errors, 1.6s fast-submit guard, honeypot zero-insert behavior,
+  DB-missing 404 -> honest WhatsApp fallback (URL and decoded message contents verified) -> Retry
+  on restored DB -> success state, `TEAM_WHATSAPP` non-empty branch, XSS `<img>`/`<b>` strings never
+  create DOM elements, retake avoids previously seen IDs. Tutor inbox: unauthenticated -> `login.html`,
+  student role -> `dashboard.html`, tutor sees cards, filters, PATCH `{status}` body + UI re-render,
+  missing-table SQL Editor hint, logout clears token and redirects. Local relative `href`/`src`
+  links resolve on disk; SQL pure ASCII re-verified.
+- Real-browser smoke on local HTTP server verified hook and chart 1 rendering (Canvas painted,
+  no horizontal overflow at 375px); Chrome's debugging bar was dismissed so the full flow was
+  completed via the deterministic headless harness instead.
+- Not live-tested against production Supabase from this machine (`supabase.co` DNS/network still
+  unavailable here, see §16.1).
+

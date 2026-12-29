@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Chart Challenge | Bullstreet Academy</title>
+  <meta name="description" content="Can you read a gold chart without a signal group? Take Bullstreet Academy's free 4-chart live challenge, get instant structure feedback and a personal training plan.">
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="p-body">
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.jpeg" alt="Bullstreet Academy logo" class="brand-logo">
+        <span class="brand-text">BULLSTREET<span class="brand-accent">ACADEMY</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#about">Why Us</a>
+        <a href="index.html#syllabus">Syllabus</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="restart-btn" class="btn btn-ghost btn-sm" type="button" style="display:none">Restart</button>
+        <a href="app/login.html" class="btn btn-ghost btn-sm">Student Login</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" type="button">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html#about">Why Us</a>
+      <a href="index.html#syllabus">Syllabus</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="app/login.html">Student Login</a>
+      <button id="mobile-restart-btn" class="btn btn-ghost" type="button" style="display:none">Restart Challenge</button>
+    </div>
+  </header>
+
+  <div class="p-progress" id="progress-wrap" style="display:none">
+    <div class="container p-progress-inner">
+      <span class="p-progress-label" id="progress-label">Chart 1 of 4</span>
+      <div class="p-progress-track"><div class="p-progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <main class="p-main">
+    <div class="container p-container">
+
+      <!-- HOOK SCREEN -->
+      <section id="screen-hook" class="p-screen">
+        <div class="p-hero">
+          <span class="hero-badge">Bullstreet Academy &middot; Free Live Chart Challenge</span>
+          <h1 class="p-h1">Could you catch a trade today<br><span class="gradient-text">without a signal group?</span></h1>
+          <p class="p-lead">Most traders only profit when someone else tells them what to click. Test yourself on 4 gold (XAU/USD) 15-minute charts — read the trend, make the call, and watch every candle play out.</p>
+          <div class="p-pills">
+            <span class="p-pill">4 live-playback charts</span>
+            <span class="p-pill">Scored out of 8</span>
+            <span class="p-pill">~2 minutes</span>
+            <span class="p-pill">No login needed</span>
+          </div>
+
+          <div class="p-card p-hook-card">
+            <div class="p-step-eyebrow">Quick question before we start</div>
+            <h2 class="p-q-title">When you trade now, are you making the call from your own chart analysis?</h2>
+            <p class="p-q-sub">Be honest — this shapes how we read your results. It does not affect your score.</p>
+            <div class="p-choice-grid p-choice-2">
+              <button type="button" class="p-choice p-choice-lg" data-hook="yes">
+                <span class="p-choice-title">Yes, I trade my own analysis</span>
+                <span class="p-choice-sub">I decide my entries and direction myself</span>
+              </button>
+              <button type="button" class="p-choice p-choice-lg" data-hook="no">
+                <span class="p-choice-title">No, I rely on signals or I'm new</span>
+                <span class="p-choice-sub">Signals, copy trading, or just starting out</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="p-foot-note">Built by Bullstreet tutors around the Retail &amp; Institutional curriculum. <a href="index.html#syllabus" target="_blank" rel="noopener">Browse the syllabus</a>.</p>
+        </div>
+      </section>
+
+      <!-- CHART SCREEN -->
+      <section id="screen-chart" class="p-screen" hidden>
+        <div class="p-chart-header">
+          <div>
+            <div class="p-chart-count" id="chart-count">Chart 1 of 4</div>
+            <div class="p-chart-pair" id="chart-pair">XAU/USD &middot; 15m</div>
+          </div>
+          <div class="p-pnl" id="live-pnl" hidden>0 pips</div>
+        </div>
+
+        <div class="p-card p-chart-card">
+          <canvas id="chart-canvas" aria-label="Interactive candlestick chart"></canvas>
+          <div class="p-chart-status" id="chart-status" aria-live="polite">Study the trend and structure up to the highlighted candle.</div>
+        </div>
+
+        <div class="p-card p-question-card" id="q1-block">
+          <div class="p-step-eyebrow">Question 1 of 2</div>
+          <h2 class="p-q-title">What is the trend on this chart?</h2>
+          <div class="p-choice-grid p-choice-3" id="q1-buttons">
+            <button type="button" class="p-choice" data-trend="up">
+              <span class="p-choice-title">Uptrend</span>
+              <span class="p-choice-sub">Higher highs &amp; higher lows</span>
+            </button>
+            <button type="button" class="p-choice" data-trend="down">
+              <span class="p-choice-title">Downtrend</span>
+              <span class="p-choice-sub">Lower highs &amp; lower lows</span>
+            </button>
+            <button type="button" class="p-choice" data-trend="none">
+              <span class="p-choice-title">No trend</span>
+              <span class="p-choice-sub">Sideways / ranging market</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-card p-question-card" id="q2-block" hidden>
+          <div class="p-step-eyebrow">Question 2 of 2 &middot; Candle closed</div>
+          <h2 class="p-q-title">The candle just closed. What do you do?</h2>
+          <p class="p-q-sub">If you take a trade, your stop-loss is 150 pips away ($150 risk at 0.10 lots on gold).</p>
+          <div class="p-choice-grid p-choice-3" id="q2-buttons">
+            <button type="button" class="p-choice p-choice-buy" data-move="buy">
+              <span class="p-choice-title">Buy</span>
+              <span class="p-choice-sub">Go long from close</span>
+            </button>
+            <button type="button" class="p-choice p-choice-sell" data-move="sell">
+              <span class="p-choice-title">Sell</span>
+              <span class="p-choice-sub">Go short from close</span>
+            </button>
+            <button type="button" class="p-choice" data-move="wait">
+              <span class="p-choice-title">Wait</span>
+              <span class="p-choice-sub">Stay flat — no clear edge</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-card p-feedback" id="feedback-block" hidden>
+          <div class="p-chips" id="fb-chips">
+            <span class="p-chip" id="chip-trend"></span>
+            <span class="p-chip" id="chip-move"></span>
+            <span class="p-chip" id="chip-pnl"></span>
+          </div>
+          <div class="p-fb-kicker" id="fb-kicker"></div>
+          <h2 class="p-fb-title" id="fb-title"></h2>
+          <p class="p-fb-body" id="fb-body"></p>
+
+          <div class="p-fb-grid">
+            <div class="p-clues-box">
+              <h3 class="p-h3">What the chart showed</h3>
+              <ol class="p-clues" id="clue-list"></ol>
+            </div>
+            <div class="p-lesson-box">
+              <div class="p-step-eyebrow">Where you learn this</div>
+              <p class="p-lesson-text" id="fb-lesson"></p>
+              <a href="index.html#syllabus" target="_blank" rel="noopener" class="p-link">Open in Bullstreet syllabus &rarr;</a>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg" id="next-round-btn">Next chart &rarr;</button>
+        </div>
+      </section>
+
+      <!-- SCORE SCREEN -->
+      <section id="screen-score" class="p-screen" hidden>
+        <div class="p-center">
+          <div class="p-step-eyebrow">Your chart reading score</div>
+          <div class="p-ring-wrap">
+            <svg viewBox="0 0 180 180" class="p-ring" aria-hidden="true">
+              <circle class="p-ring-bg" cx="90" cy="90" r="78"></circle>
+              <circle class="p-ring-fg" id="score-ring-fg" cx="90" cy="90" r="78"></circle>
+            </svg>
+            <div class="p-ring-label">
+              <span class="p-ring-num" id="score-value">0</span>
+              <span class="p-ring-max">out of 8</span>
+            </div>
+          </div>
+          <h1 class="p-h2" id="score-headline"></h1>
+          <p class="p-lead-sm" id="score-sub"></p>
+        </div>
+
+        <div class="p-card p-breakdown-card">
+          <h2 class="p-h3">Breakdown by skill</h2>
+          <div id="skill-breakdown" class="p-breakdown"></div>
+        </div>
+
+        <div class="p-actions-row">
+          <button type="button" class="btn btn-primary btn-lg" id="to-stakes-btn">See what this is costing you &rarr;</button>
+          <a href="index.html#syllabus" target="_blank" rel="noopener" class="btn btn-ghost">See the syllabus</a>
+        </div>
+      </section>
+
+      <!-- STAKES SCREEN -->
+      <section id="screen-stakes" class="p-screen" hidden>
+        <div class="p-stakes-box">
+          <span class="hero-badge">The real cost of guessing</span>
+          <h1 class="p-h2" id="stakes-title" style="margin-top:18px"></h1>
+          <p class="p-lead-sm" id="stakes-intro"></p>
+
+          <div class="p-loss-card">
+            <div class="p-loss-label">Risk lost on these 4 charts at 0.10 lots</div>
+            <div class="p-loss-num" id="stakes-loss-num">$0</div>
+            <div class="p-loss-desc" id="stakes-loss-desc"></div>
+          </div>
+
+          <p class="p-stakes-compare" id="stakes-compare"></p>
+
+          <h2 class="p-h3" style="text-align:center;margin-bottom:16px">Structured training costs less than 2 bad trades</h2>
+          <div class="p-pkg-grid">
+            <a href="index.html#pricing" class="p-pkg">
+              <span class="p-pkg-tag">Self-paced</span>
+              <span class="p-pkg-name">Video Sessions</span>
+              <span class="p-pkg-price">$170</span>
+              <span class="p-pkg-sub">Full Retail curriculum on video</span>
+            </a>
+            <a href="index.html#pricing" class="p-pkg p-pkg-hot">
+              <span class="p-pkg-tag">Most popular</span>
+              <span class="p-pkg-name">4 Weeks Package</span>
+              <span class="p-pkg-price">$249</span>
+              <span class="p-pkg-sub">Live coaching + structure + homework</span>
+            </a>
+            <a href="index.html#pricing" class="p-pkg">
+              <span class="p-pkg-tag">Fast track</span>
+              <span class="p-pkg-name">5-Day Intensive</span>
+              <span class="p-pkg-price">$200</span>
+              <span class="p-pkg-sub">Focused execution immersion</span>
+            </a>
+          </div>
+          <p class="p-foot-note">Looking for institutional order flow &amp; DOM? <a href="index.html#pricing" target="_blank" rel="noopener">See Institutional Track packages</a>.</p>
+
+          <div class="p-actions-row" style="margin-top:26px">
+            <button type="button" class="btn btn-primary btn-lg" id="to-qual-btn">Get my personal recommendation &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUALIFIER SCREEN -->
+      <section id="screen-qualifier" class="p-screen" hidden>
+        <div class="p-narrow">
+          <button type="button" class="p-back-btn" id="qual-back">&larr; Back</button>
+          <div class="p-step-eyebrow" id="qual-step-label">Question 1 of 3</div>
+          <h1 class="p-h2" id="qual-question" style="text-align:left"></h1>
+          <p class="p-lead-sm" id="qual-sub" style="text-align:left;margin-left:0;margin-right:0"></p>
+          <div class="p-qual-options" id="qual-options"></div>
+          <div id="best-time-wrap" hidden style="margin-top:24px">
+            <div class="p-step-eyebrow">Best time to message or call you</div>
+            <div class="p-time-pills" id="best-time-pills"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SCREEN -->
+      <section id="screen-contact" class="p-screen" hidden>
+        <div class="p-narrow">
+          <button type="button" class="p-back-btn" id="contact-back">&larr; Back</button>
+          <div class="p-step-eyebrow">Last step &middot; Free personal follow-up</div>
+          <h1 class="p-h2" style="text-align:left">Where should your tutor send your report?</h1>
+          <p class="p-lead-sm" id="contact-summary" style="text-align:left;margin-left:0;margin-right:0"></p>
+
+          <form id="lead-form" class="p-card p-form" novalidate>
+            <div class="p-field">
+              <label for="lead-name">Full name</label>
+              <input type="text" id="lead-name" name="name" maxlength="80" autocomplete="name" placeholder="e.g. Sarah Nakato" required>
+            </div>
+            <div class="p-field">
+              <label for="lead-email">Email address</label>
+              <input type="email" id="lead-email" name="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="p-field">
+              <label for="lead-phone">WhatsApp number</label>
+              <div class="p-phone-row">
+                <select id="lead-country" name="phone_country" aria-label="Country code"></select>
+                <input type="tel" id="lead-phone" name="phone" maxlength="24" autocomplete="tel" placeholder="772 123 456" required>
+              </div>
+            </div>
+
+            <div class="p-hp" aria-hidden="true">
+              <label for="lead-website">Website</label>
+              <input type="text" id="lead-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="p-error" id="lead-error" role="alert" hidden></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="lead-submit">Save My Report &amp; Get WhatsApp Follow-Up</button>
+            <p class="p-privacy">A Bullstreet tutor personally reviews your 4-chart answers. No signal spam, no auto-added groups — only your follow-up.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- DONE / CONFIRMATION SCREEN -->
+      <section id="screen-done" class="p-screen" hidden>
+        <div class="p-narrow p-center">
+          <div class="p-done-icon" id="done-icon">&#10003;</div>
+          <h1 class="p-h2" id="done-title"></h1>
+          <p class="p-lead-sm" id="done-body"></p>
+
+          <div class="p-card p-done-summary" id="done-summary"></div>
+
+          <div class="p-done-actions">
+            <a id="done-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Message us on WhatsApp now &rarr;</a>
+            <a id="done-pricing-btn" href="index.html#pricing" class="btn btn-outline btn-lg">See Packages &amp; Enrol</a>
+          </div>
+          <div class="p-done-secondary">
+            <button type="button" class="btn btn-ghost btn-sm" id="done-retry-btn" hidden>Retry saving my report</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="done-retake-btn">Try a fresh set of 4 charts</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">BULLSTREET<span class="brand-accent">ACADEMY</span></span>
+        <p>Professional trading education. Built for transformation.</p>
+        <p style="margin-top:12px;opacity:.8">Charts in this challenge are simulated market scenarios built on real price-action structures for educational practice.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="index.html#syllabus">Course Syllabus</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="app/login.html">Student Login</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://t.me/+bqYoAejxzANmOGY8" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://www.youtube.com/@Bullstreetacademy" target="_blank" rel="noopener">YouTube</a>
+          <a href="mailto:academybullstreet@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/prospect.js"></script>
+</body>
+</html>
