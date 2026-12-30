@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academy Hub | Bullstreet Academy</title>
+  <link rel="icon" type="image/jpeg" href="../logo.jpeg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="hub-body">
+  <header class="hub-topbar">
+    <a href="hub.html" class="hub-brand" aria-label="Bullstreet Academy Hub">
+      <img src="../logo.jpeg" alt="Bullstreet Academy logo">
+      <span class="brand-text">BULLSTREET<span class="brand-accent">ACADEMY</span></span>
+      <span class="hub-pill-tag">HUB</span>
+    </a>
+
+    <nav class="hub-tabs" role="tablist" aria-label="Academy views" id="hub-tablist">
+      <button type="button" role="tab" class="hub-tab active" id="hub-tab-site" data-tab="site" aria-controls="hub-panel-site" aria-selected="true">Main Website</button>
+      <button type="button" role="tab" class="hub-tab" id="hub-tab-challenge" data-tab="challenge" aria-controls="hub-panel-challenge" aria-selected="false">Chart Challenge</button>
+      <button type="button" role="tab" class="hub-tab" id="hub-tab-leads" data-tab="leads" aria-controls="hub-panel-leads" aria-selected="false">
+        Leads Inbox
+        <span id="hub-leads-badge" class="hub-badge" hidden>0</span>
+      </button>
+    </nav>
+
+    <div class="hub-actions">
+      <button type="button" id="hub-reload-btn" class="btn btn-ghost btn-sm" title="Reload the currently visible tab">Reload</button>
+      <a id="hub-open-link" href="../index.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open standalone</a>
+      <a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a>
+      <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <div id="hub-status" class="hub-status">Checking tutor access...</div>
+
+  <main id="hub-main" class="hub-main" hidden>
+    <section class="hub-panel" id="hub-panel-site" role="tabpanel" aria-labelledby="hub-tab-site">
+      <iframe id="hub-frame-site" title="Main Website" data-src="../index.html" allow="fullscreen"></iframe>
+    </section>
+    <section class="hub-panel" id="hub-panel-challenge" role="tabpanel" aria-labelledby="hub-tab-challenge" hidden>
+      <iframe id="hub-frame-challenge" title="Chart Challenge" data-src="../prospect.html" allow="fullscreen"></iframe>
+    </section>
+    <section class="hub-panel" id="hub-panel-leads" role="tabpanel" aria-labelledby="hub-tab-leads" hidden>
+      <iframe id="hub-frame-leads" title="Prospect Leads" data-src="./leads.html"></iframe>
+    </section>
+  </main>
+
+  <script type="module" src="../js/auth.js"></script>
+  <script type="module" src="../js/hub.js"></script>
+</body>
+</html>

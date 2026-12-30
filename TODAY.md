@@ -841,5 +841,55 @@ mechanics (mechanics only — all copy is original Bullstreet copy), plus a tuto
   no horizontal overflow at 375px); Chrome's debugging bar was dismissed so the full flow was
   completed via the deterministic headless harness instead.
 - Not live-tested against production Supabase from this machine (`supabase.co` DNS/network still
-  unavailable here, see §16.1).
+  unavailable here, see §16.1). Addendum (29 Dec, later): `prospect_leads` migration 0005 was applied
+  to live Supabase by the client; push `2de3175` deployed `prospect.html` and `app/leads.html` to
+  GitHub Pages (`https://opoka-eric.github.io/Bullstreet-Trading-Academy/`), and live anon insert
+  returned HTTP 201 (probe row `probe@example.com` left for manual cleanup via SQL/Table Editor).
+
+## 19. Session — Tuesday, 29 December 2026 (Academy Hub: unified 3-in-1 tutor dashboard)
+
+### 19.1 What was added
+
+A tutor/admin-gated connecting dashboard at `app/hub.html` + `js/hub.js` that brings the three
+separate URLs (Main Website, Chart Challenge funnel, Tutor Leads Inbox) into ONE tabbed shell
+WITHOUT merging or permanently splitting their code or URLs:
+
+- Three tabs: `Main Website` (`../index.html`), `Chart Challenge` (`../prospect.html`),
+  `Leads Inbox` (`./leads.html`). Clicking a tab shows that real page live inside an iframe panel
+  below one shared top bar. Switching tabs keeps each panel mounted (`hidden` toggled), so scroll
+  position and in-progress funnel state are preserved.
+- Non-destructive by design: `index.html`, `prospect.html`, `app/leads.html` and student
+  `app/dashboard.html` all remain standalone and reachable on their own URLs. The hub's
+  "Open standalone" button always points to the active tab's original URL (opens in a new tab).
+  Hash deep links supported (`#site`, `#challenge`, `#leads`).
+- Gated by `requireTutor('dashboard.html')`: unauthenticated users go to `login.html` and
+  non-tutors go to `dashboard.html`, and iframes do not even receive `src` until after
+  `requireTutor` resolves (plus lazy-mount per tab on first visit).
+
+### 19.2 Lightweight cross-tab glue (no iframes required for standalone use)
+
+- `js/prospect.js` posts `{ type: 'bsa:lead-saved' }` via `window.parent.postMessage` (target origin
+  = own origin) only when `window.parent !== window` and a lead actually saves (normal submit or
+  Retry). Standalone behavior is unchanged.
+- `js/hub.js` listens for that message (checks `event.origin` and source window), shows a green
+  count badge on the Leads Inbox tab, and refreshes Leads immediately if already viewing it.
+- `js/leads.js` exposes `window.BSALeadsRefresh = loadLeads` only after `requireTutor()` passes,
+  so switching back to the Leads tab refreshes rows in place without losing filters.
+- Discovery links for tutors only: `Hub` nav item (`#tutor-hub-nav`, shown by `js/dashboard.js`
+  for tutor/admin) and `Academy Hub` button in `#tutor-card` on `app/dashboard.html`, plus `Hub`
+  nav links on `app/leads.html` and `app/grading.html`.
+
+### 19.3 Tests run
+
+- ESM `node --check` via `.mjs` copies on `js/hub.js`, `js/leads.js`, `js/prospect.js`,
+  `js/dashboard.js` — pass. Hub CSS is pure ASCII.
+- Headless hub test (29 assertions, 0 failures): unauth redirect to `login.html` with no frames
+  mounted, student redirect to `dashboard.html`, tutor lazy-mounts only active frame initially,
+  tab switching preserves mounted `src`, standalone link/hashes update, trusted lead-saved
+  `postMessage` increments badge while foreign origin / wrong source messages are ignored,
+  switching to Leads clears badge and calls `BSALeadsRefresh` on revisit, Reload button reloads
+  only the active frame, hash deep links work for admin.
+- Existing full regression suite (`e2e-all.mjs`) re-run: 269 assertions passed, 0 failed.
+- Local HTTP smoke: `app/hub.html` and all embedded/parent paths return 200. Temp server stopped.
+
 

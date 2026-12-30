@@ -816,9 +816,20 @@ async function handleLeadSubmit(ev) {
   btn.textContent = originalText
 
   state.leadSaved = Boolean(res.ok)
+  if (state.leadSaved) notifyParentLeadSaved()
   state.screen = 'done'
   render()
   scrollToTop()
+}
+
+function notifyParentLeadSaved() {
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'bsa:lead-saved' }, window.location.origin)
+    }
+  } catch {
+    // Standalone mode or restricted embedding: nothing to notify.
+  }
 }
 
 function renderDoneScreen() {
@@ -1027,6 +1038,7 @@ function init() {
     btn.disabled = false
     btn.textContent = 'Retry saving my report'
     state.leadSaved = Boolean(res.ok)
+    if (state.leadSaved) notifyParentLeadSaved()
     renderDoneScreen()
   })
 

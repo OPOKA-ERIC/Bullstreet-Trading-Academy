@@ -223,6 +223,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const session = await requireTutor()
   if (!session) return
 
+  window.BSALeadsRefresh = loadLeads
+
   document.getElementById('lead-search').addEventListener('input', renderLeads)
   document.getElementById('lead-status-filter').addEventListener('change', renderLeads)
   document.getElementById('leads-refresh').addEventListener('click', loadLeads)

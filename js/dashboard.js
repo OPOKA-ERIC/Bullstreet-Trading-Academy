@@ -92,9 +92,11 @@ async function initDashboard() {
   if (profile?.role === 'tutor' || profile?.role === 'admin') {
     const tutorNav = document.getElementById('tutor-nav')
     const tutorLeadsNav = document.getElementById('tutor-leads-nav')
+    const tutorHubNav = document.getElementById('tutor-hub-nav')
     const tutorCard = document.getElementById('tutor-card')
     if (tutorNav) tutorNav.style.display = ''
     if (tutorLeadsNav) tutorLeadsNav.style.display = ''
+    if (tutorHubNav) tutorHubNav.style.display = ''
     if (tutorCard) tutorCard.style.display = ''
   }
 
