@@ -892,4 +892,32 @@ WITHOUT merging or permanently splitting their code or URLs:
 - Existing full regression suite (`e2e-all.mjs`) re-run: 269 assertions passed, 0 failed.
 - Local HTTP smoke: `app/hub.html` and all embedded/parent paths return 200. Temp server stopped.
 
+### 19.4 Public-first revision (client feedback)
+
+Client asked that the hub start by giving visitors the public website first instead of a tutor
+login wall. `app/hub.html` + `js/hub.js` updated:
+
+- `app/hub.html` is now publicly open. On load it immediately renders the `Main Website` tab
+  (`index.html` iframe `src` present in HTML from the start — zero network/auth wait), and
+  `Chart Challenge` is also open to visitors without login.
+- Only `Leads Inbox` is restricted: guests or students clicking it see an in-hub gate card
+  (`#hub-panel-leads-gate`) instead of the Leads panel — the `app/leads.html` iframe is never
+  mounted for non-tutors (`src` stays unset), and `app/leads.html` itself still enforces
+  `requireTutor()` and RLS server-side as defense in depth.
+- Background role check (`fetchRole()`) updates the top bar: guests see a `Tutor login` button
+  (`login.html?next=hub.html`), tutors/admins see `Logout`, students see `Logout` and a
+  student-friendly gate card offering `Switch to tutor login` or `Student Dashboard`.
+- `js/auth.js` now supports safe `?next=` return URLs (`/^[a-zA-Z0-9-]+\.html(#[a-zA-Z-]+)?$/` only —
+  blocks external URLs and `../` paths, defaults to `dashboard.html`) plus opt-in `?switch=1` to
+  skip existing-session auto-redirect when a student wants to sign in as a tutor. `next` for Leads
+  is `hub.html%23leads` (`hub.html#leads`) so a tutor logging in from the gate lands right back on
+  the unlocked Leads tab.
+
+Tests: ESM syntax check OK; full regression `e2e-all.mjs` 267 assertions passed, 0 failed; new
+33-assertion public-first hub + login redirect test passed 0 failures (guest default view,
+challenge open to guests, leads iframe never mounted for guests/students, switch-account link,
+tutor unlock + revisit refresh, admin `#leads` auto-unlock, safe `next` open-redirect rejection,
+`switch=1` behavior).
+
+
 

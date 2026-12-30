@@ -1166,3 +1166,41 @@ body.hub-body {
   .hub-actions .btn { padding: 5px 8px; font-size: 11px; }
   .hub-tab { font-size: 12px; padding: 7px 6px; }
 }
+
+/* Hub Leads access gate for non-tutor visitors */
+.hub-gate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #0b131a;
+}
+.hub-gate-card {
+  max-width: 480px;
+  width: 100%;
+  background: #0f1720;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+}
+.hub-gate-card h2 {
+  margin: 0 0 10px;
+  color: #e2e8f0;
+  font-size: 1.3rem;
+}
+.hub-gate-card p {
+  margin: 0 0 20px;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.hub-gate-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hub-gate[hidden] {
+  display: none !important;
+}

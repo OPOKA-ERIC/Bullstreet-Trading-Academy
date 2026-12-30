@@ -1,15 +1,22 @@
 import { supabase } from './supabase-client.js'
 
+function safeNextUrl() {
+  const next = new URLSearchParams(window.location.search).get('next')
+  if (next && /^[a-zA-Z0-9-]+\.html(#[a-zA-Z-]+)?$/.test(next)) return next
+  return 'dashboard.html'
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   const loginForm = document.getElementById('login-form')
   const logoutBtn = document.getElementById('logout-btn')
+  const forceSwitch = new URLSearchParams(window.location.search).get('switch') === '1'
 
   if (loginForm) {
     const { data: { session: existing } } = await supabase.auth.getSession()
-    if (existing) {
+    if (existing && !forceSwitch) {
       const { data: { user }, error } = await supabase.auth.getUser()
       if (!error && user) {
-        window.location.href = 'dashboard.html'
+        window.location.href = safeNextUrl()
         return
       }
       await supabase.auth.signOut()
@@ -33,7 +40,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return
       }
       msg.textContent = 'Success. Redirecting...'
-      setTimeout(() => (window.location.href = 'dashboard.html'), 400)
+      setTimeout(() => (window.location.href = safeNextUrl()), 400)
     })
   }
 

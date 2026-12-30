@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Academy Hub | Bullstreet Academy</title>
+  <title>Bullstreet Academy | Public Website &amp; Challenge</title>
   <link rel="icon" type="image/jpeg" href="../logo.jpeg">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="hub-body">
   <header class="hub-topbar">
-    <a href="hub.html" class="hub-brand" aria-label="Bullstreet Academy Hub">
+    <a href="hub.html" class="hub-brand" aria-label="Bullstreet Academy">
       <img src="../logo.jpeg" alt="Bullstreet Academy logo">
       <span class="brand-text">BULLSTREET<span class="brand-accent">ACADEMY</span></span>
-      <span class="hub-pill-tag">HUB</span>
     </a>
 
     <nav class="hub-tabs" role="tablist" aria-label="Academy views" id="hub-tablist">
@@ -27,22 +26,32 @@
     <div class="hub-actions">
       <button type="button" id="hub-reload-btn" class="btn btn-ghost btn-sm" title="Reload the currently visible tab">Reload</button>
       <a id="hub-open-link" href="../index.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open standalone</a>
-      <a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a>
-      <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
+      <a href="dashboard.html" id="hub-dash-link" class="btn btn-ghost btn-sm">Dashboard</a>
+      <a id="hub-auth-link" href="login.html?next=hub.html" class="btn btn-primary btn-sm">Tutor login</a>
+      <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" hidden>Logout</button>
     </div>
   </header>
 
-  <div id="hub-status" class="hub-status">Checking tutor access...</div>
-
-  <main id="hub-main" class="hub-main" hidden>
+  <main id="hub-main" class="hub-main">
     <section class="hub-panel" id="hub-panel-site" role="tabpanel" aria-labelledby="hub-tab-site">
-      <iframe id="hub-frame-site" title="Main Website" data-src="../index.html" allow="fullscreen"></iframe>
+      <iframe id="hub-frame-site" title="Main Website" data-src="../index.html" src="../index.html" allow="fullscreen"></iframe>
     </section>
     <section class="hub-panel" id="hub-panel-challenge" role="tabpanel" aria-labelledby="hub-tab-challenge" hidden>
       <iframe id="hub-frame-challenge" title="Chart Challenge" data-src="../prospect.html" allow="fullscreen"></iframe>
     </section>
     <section class="hub-panel" id="hub-panel-leads" role="tabpanel" aria-labelledby="hub-tab-leads" hidden>
       <iframe id="hub-frame-leads" title="Prospect Leads" data-src="./leads.html"></iframe>
+    </section>
+    <section class="hub-panel hub-gate" id="hub-panel-leads-gate" role="tabpanel" aria-labelledby="hub-tab-leads" hidden>
+      <div class="hub-gate-card">
+        <h2 id="hub-gate-title">Tutor login required</h2>
+        <p id="hub-gate-body">The Main Website and Chart Challenge are open to everyone. Sign in with a tutor or admin account to view Prospect Leads.</p>
+        <div class="hub-gate-actions">
+          <a id="hub-gate-login" href="login.html?next=hub.html%23leads" class="btn btn-primary btn-sm">Tutor login</a>
+          <a id="hub-gate-student" href="dashboard.html" class="btn btn-ghost btn-sm" hidden>Student Dashboard</a>
+          <a id="hub-gate-back" href="#site" class="btn btn-outline btn-sm">Back to Main Website</a>
+        </div>
+      </div>
     </section>
   </main>
 
