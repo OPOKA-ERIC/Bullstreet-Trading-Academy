@@ -1026,181 +1026,60 @@ body {
   .p-progress-fill, .p-ring-fg { transition: none; }
 }
 
-/* Academy Hub (tutor-gated 3-in-1 dashboard shell) */
-body.hub-body {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  background: #0b131a;
-}
-.hub-topbar {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 18px;
-  background: #0d151d;
-  border-bottom: 1px solid rgba(255,255,255,.09);
-  flex-wrap: wrap;
-  z-index: 20;
-}
-.hub-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: #e2e8f0;
-  font-weight: 800;
-  letter-spacing: .04em;
-  font-size: 14px;
-  white-space: nowrap;
-}
-.hub-brand img {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  object-fit: cover;
-}
-.hub-pill-tag {
-  font-size: 11px;
-  padding: 3px 8px;
-  border-radius: 99px;
-  background: rgba(212,175,55,.15);
-  color: #d4af37;
-  font-weight: 700;
-  letter-spacing: .06em;
-}
-.hub-tabs {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  overflow-x: auto;
-  max-width: 100%;
-}
-.hub-tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 9px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #cbd5e1;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
-}
-.hub-tab:hover {
-  background: rgba(255,255,255,.05);
-  color: #ffffff;
-}
-.hub-tab.active {
-  background: rgba(212,175,55,.14);
-  color: #f3d27a;
-  border-color: rgba(212,175,55,.4);
-}
-.hub-badge {
-  min-width: 20px;
-  padding: 1px 6px;
-  border-radius: 99px;
-  background: #22c55e;
-  color: #052e16;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1.4;
-  text-align: center;
-}
-.hub-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.hub-main {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-  width: 100%;
-}
+body.hub-body { overflow: hidden; }
 .hub-panel {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 1;
+  background: var(--bg);
+}
+.hub-panel[hidden] {
+  display: none !important;
 }
 .hub-panel iframe {
   width: 100%;
   height: 100%;
   border: 0;
   display: block;
-  background: #0b131a;
+  background: var(--bg);
 }
-.hub-status {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #94a3b8;
-  font-size: 15px;
-  padding: 24px;
-  text-align: center;
-}
-.hub-main[hidden], .hub-panel[hidden], .hub-status[hidden], .hub-badge[hidden] {
-  display: none !important;
-}
-@media (max-width: 980px) {
-  .hub-topbar { padding: 8px 12px; gap: 8px; }
-  .hub-tabs { order: 3; width: 100%; }
-  .hub-tab { flex: 1; padding: 8px 10px; font-size: 13px; }
-  .hub-actions .btn { padding: 6px 10px; font-size: 12px; }
-}
-@media (max-width: 520px) {
-  .hub-pill-tag { display: none; }
-  .hub-brand { font-size: 12px; }
-  .hub-brand img { width: 24px; height: 24px; }
-  .hub-actions .btn { padding: 5px 8px; font-size: 11px; }
-  .hub-tab { font-size: 12px; padding: 7px 6px; }
-}
-
-/* Hub Leads access gate for non-tutor visitors */
 .hub-gate {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: #0b131a;
-}
-.hub-gate-card {
-  max-width: 480px;
-  width: 100%;
-  background: #0f1720;
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 14px;
-  padding: 28px;
-  text-align: center;
-}
-.hub-gate-card h2 {
-  margin: 0 0 10px;
-  color: #e2e8f0;
-  font-size: 1.3rem;
-}
-.hub-gate-card p {
-  margin: 0 0 20px;
-  color: #94a3b8;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.hub-gate-actions {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  padding: 110px 24px 48px;
+  overflow-y: auto;
 }
 .hub-gate[hidden] {
   display: none !important;
+}
+.hub-gate-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.hub-gate-card h2 {
+  font-family: 'Sora', 'Inter', sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+.hub-gate-card p {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+.hub-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.nav-links a.is-current {
+  color: var(--green);
 }

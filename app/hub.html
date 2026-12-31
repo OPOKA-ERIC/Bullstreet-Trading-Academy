@@ -3,59 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bullstreet Academy | Public Website &amp; Challenge</title>
+  <title>Bullstreet Academy | Free Live Chart Challenge</title>
+  <meta name="description" content="Bullstreet Academy — learn to read gold charts and trade with structure. Explore the Academy, take the free 4-chart Live Chart Challenge, or open the tutor Leads inbox.">
   <link rel="icon" type="image/jpeg" href="../logo.jpeg">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="hub-body">
-  <header class="hub-topbar">
-    <a href="hub.html" class="hub-brand" aria-label="Bullstreet Academy">
-      <img src="../logo.jpeg" alt="Bullstreet Academy logo">
-      <span class="brand-text">BULLSTREET<span class="brand-accent">ACADEMY</span></span>
-    </a>
-
-    <nav class="hub-tabs" role="tablist" aria-label="Academy views" id="hub-tablist">
-      <button type="button" role="tab" class="hub-tab active" id="hub-tab-site" data-tab="site" aria-controls="hub-panel-site" aria-selected="true">Main Website</button>
-      <button type="button" role="tab" class="hub-tab" id="hub-tab-challenge" data-tab="challenge" aria-controls="hub-panel-challenge" aria-selected="false">Chart Challenge</button>
-      <button type="button" role="tab" class="hub-tab" id="hub-tab-leads" data-tab="leads" aria-controls="hub-panel-leads" aria-selected="false">
-        Leads Inbox
-        <span id="hub-leads-badge" class="hub-badge" hidden>0</span>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" id="hub-brand-link">
+        <img src="../logo.jpeg" alt="Bullstreet Academy logo" class="brand-logo">
+        <span class="brand-text">BULLSTREET<span class="brand-accent">ACADEMY</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html#about" data-hub-section="about">Why Us</a>
+        <a href="../index.html#syllabus" data-hub-section="syllabus">Syllabus</a>
+        <a href="../index.html#pricing" data-hub-section="pricing">Pricing</a>
+        <a href="../index.html#faq" data-hub-section="faq">FAQ</a>
+        <a href="#leads" id="hub-nav-leads">Leads</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="hub-restart-btn" class="btn btn-ghost btn-sm" style="display:none">Restart</button>
+        <a href="login.html" id="hub-login-link" class="btn btn-ghost btn-sm">Student Login</a>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" style="display:none">Logout</button>
+        <a href="../prospect.html" id="hub-nav-challenge-btn" class="btn btn-primary btn-sm">Chart Challenge</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" type="button">
+        <span></span><span></span><span></span>
       </button>
-    </nav>
-
-    <div class="hub-actions">
-      <button type="button" id="hub-reload-btn" class="btn btn-ghost btn-sm" title="Reload the currently visible tab">Reload</button>
-      <a id="hub-open-link" href="../index.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open standalone</a>
-      <a href="dashboard.html" id="hub-dash-link" class="btn btn-ghost btn-sm">Dashboard</a>
-      <a id="hub-auth-link" href="login.html?next=hub.html" class="btn btn-primary btn-sm">Tutor login</a>
-      <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" hidden>Logout</button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html#about" data-hub-section="about">Why Us</a>
+      <a href="../index.html#syllabus" data-hub-section="syllabus">Syllabus</a>
+      <a href="../index.html#pricing" data-hub-section="pricing">Pricing</a>
+      <a href="../index.html#faq" data-hub-section="faq">FAQ</a>
+      <a href="#leads" id="hub-mobile-leads">Leads</a>
+      <a href="../prospect.html" id="hub-mobile-challenge-btn" class="btn btn-primary">Chart Challenge</a>
+      <a href="login.html" id="hub-mobile-login-link" class="btn btn-outline">Student Login</a>
+      <button type="button" id="hub-mobile-logout-btn" class="btn btn-ghost" style="display:none">Logout</button>
+      <button type="button" id="hub-mobile-restart-btn" class="btn btn-ghost" style="display:none">Restart Challenge</button>
     </div>
   </header>
 
   <main id="hub-main" class="hub-main">
-    <section class="hub-panel" id="hub-panel-site" role="tabpanel" aria-labelledby="hub-tab-site">
+    <section class="hub-panel" id="hub-panel-site" aria-label="Main Website">
       <iframe id="hub-frame-site" title="Main Website" data-src="../index.html" src="../index.html" allow="fullscreen"></iframe>
     </section>
-    <section class="hub-panel" id="hub-panel-challenge" role="tabpanel" aria-labelledby="hub-tab-challenge" hidden>
+    <section class="hub-panel" id="hub-panel-challenge" aria-label="Chart Challenge" hidden>
       <iframe id="hub-frame-challenge" title="Chart Challenge" data-src="../prospect.html" allow="fullscreen"></iframe>
     </section>
-    <section class="hub-panel" id="hub-panel-leads" role="tabpanel" aria-labelledby="hub-tab-leads" hidden>
+    <section class="hub-panel" id="hub-panel-leads" aria-label="Prospect Leads" hidden>
       <iframe id="hub-frame-leads" title="Prospect Leads" data-src="./leads.html"></iframe>
     </section>
-    <section class="hub-panel hub-gate" id="hub-panel-leads-gate" role="tabpanel" aria-labelledby="hub-tab-leads" hidden>
+    <section class="hub-panel hub-gate" id="hub-panel-leads-gate" aria-label="Tutor access required" hidden>
       <div class="hub-gate-card">
         <h2 id="hub-gate-title">Tutor login required</h2>
         <p id="hub-gate-body">The Main Website and Chart Challenge are open to everyone. Sign in with a tutor or admin account to view Prospect Leads.</p>
         <div class="hub-gate-actions">
           <a id="hub-gate-login" href="login.html?next=hub.html%23leads" class="btn btn-primary btn-sm">Tutor login</a>
-          <a id="hub-gate-student" href="dashboard.html" class="btn btn-ghost btn-sm" hidden>Student Dashboard</a>
+          <a id="hub-gate-student" href="dashboard.html" class="btn btn-ghost btn-sm" style="display:none">Student Dashboard</a>
           <a id="hub-gate-back" href="#site" class="btn btn-outline btn-sm">Back to Main Website</a>
         </div>
       </div>
     </section>
   </main>
 
-  <script type="module" src="../js/auth.js"></script>
   <script type="module" src="../js/hub.js"></script>
 </body>
 </html>
